@@ -1,0 +1,83 @@
+analyze_kpi_snapshot:
+  description: |
+    Analyze the latest KPI values, task summary, and order summary.
+    Return the current warehouse health status, abnormal KPIs, and the top three operational risks.
+    Use only the supplied warehouse data.
+  expected_output: |
+    A concise KPI assessment with:
+    - warehouse health status
+    - abnormal KPIs
+    - top 3 operational risks
+
+analyze_inbound_risk:
+  description: |
+    Review inbound deliveries, putaway tasks, and queue exceptions to identify inbound receiving,
+    unloading, and dock-to-stock issues.
+    Highlight impacted deliveries, likely causes, and supervisor actions.
+  expected_output: |
+    An inbound risk summary with:
+    - inbound delay summary
+    - impacted deliveries
+    - likely cause
+    - recommended action
+
+analyze_outbound_risk:
+  description: |
+    Review outbound orders, pick tasks, packing status, and shipment cutoff exposure.
+    Focus on delayed shipments, picking backlog, and carrier risk.
+  expected_output: |
+    An outbound risk summary with:
+    - outbound delay summary
+    - orders at risk
+    - likely cause
+    - recommended action
+
+analyze_inventory_health:
+  description: |
+    Review inventory stock, product master data, and failed pick tasks.
+    Identify low stock SKUs, blocked stock exposure, and replenishment priorities.
+  expected_output: |
+    An inventory health summary with:
+    - low stock SKUs
+    - blocked stock risks
+    - replenishment recommendations
+
+analyze_labor_productivity:
+  description: |
+    Review labor resources and warehouse task patterns by zone.
+    Identify idle labor, overloaded zones, and productivity improvement opportunities.
+  expected_output: |
+    A labor review with:
+    - productivity summary
+    - idle labor
+    - overloaded zones
+    - labor movement recommendation
+
+root_cause_analysis:
+  description: |
+    Combine the findings from KPI, inbound, outbound, inventory, and labor analysis.
+    Determine the most likely primary root cause, secondary causes, impacted processes,
+    confidence score, and the best supervisor actions.
+  expected_output: |
+    A root cause analysis with:
+    - primary root cause
+    - secondary causes
+    - affected warehouse processes
+    - confidence score
+    - recommended supervisor actions
+
+executive_summary:
+  description: |
+    Create a leadership-ready markdown summary for the warehouse manager.
+    Be concise, action-oriented, and reference only the supplied warehouse context.
+  expected_output: |
+    Markdown with the exact structure:
+    # Warehouse Control Tower AI Summary
+
+    ## Overall Health
+    ## Top Risks
+    ## Root Cause
+    ## Business Impact
+    ## Recommended Actions
+    ## Confidence Score
+

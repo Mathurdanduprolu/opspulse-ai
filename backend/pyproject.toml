@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opspulse-ai"
+version = "0.1.0"
+description = "OpsPulse AI backend for warehouse control tower demo"
+readme = "../README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "sqlalchemy>=2.0.32",
+  "pydantic>=2.8.2",
+  "python-dotenv>=1.0.1",
+  "openai>=1.40.0",
+  "PyYAML>=6.0.2",
+  "pandas>=2.2.2",
+  "crewai>=0.95.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
