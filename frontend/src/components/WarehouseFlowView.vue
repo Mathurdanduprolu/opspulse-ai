@@ -13,11 +13,11 @@ const cardClass = (status) => {
   return 'border-red-400/25 bg-red-400/10'
 }
 
-const badgeClass = (status) => {
-  if (status === 'GREEN') return 'border-emerald-400/30 bg-emerald-400/15 text-emerald-200'
-  if (status === 'YELLOW') return 'border-yellow-400/30 bg-yellow-400/15 text-yellow-200'
-  if (status === 'ORANGE') return 'border-orange-400/30 bg-orange-400/15 text-orange-200'
-  return 'border-red-400/30 bg-red-400/15 text-red-200'
+const statusDotClass = (status) => {
+  if (status === 'GREEN') return 'bg-emerald-300 shadow-[0_0_18px_rgba(34,197,94,0.55)]'
+  if (status === 'YELLOW') return 'bg-yellow-300 shadow-[0_0_18px_rgba(250,204,21,0.55)]'
+  if (status === 'ORANGE') return 'bg-orange-300 shadow-[0_0_18px_rgba(251,146,60,0.55)]'
+  return 'bg-red-300 shadow-[0_0_18px_rgba(239,68,68,0.55)]'
 }
 </script>
 
@@ -47,9 +47,7 @@ const badgeClass = (status) => {
 
         <div class="flex items-center justify-between gap-3">
           <p class="font-display text-xl font-semibold text-white">{{ stage.name }}</p>
-          <span class="status-pill text-[11px]" :class="badgeClass(stage.status)">
-            {{ stage.status }}
-          </span>
+          <span class="h-3 w-3 rounded-full" :class="statusDotClass(stage.status)"></span>
         </div>
 
         <div class="mt-5">
@@ -67,4 +65,3 @@ const badgeClass = (status) => {
     </div>
   </div>
 </template>
-

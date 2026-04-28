@@ -490,16 +490,16 @@ def _create_kpi_snapshots(db: Session, warehouse_id: int) -> None:
     snapshots: List[models.KPISnapshot] = []
 
     latest_values = {
-        "inbound_backlog": 18,
-        "outbound_backlog": 41,
-        "open_tasks": 167,
-        "failed_tasks": 29,
-        "dock_to_stock_avg_minutes": 146.0,
-        "picking_completion_rate": 76.5,
-        "packing_completion_rate": 81.3,
-        "labor_productivity": 71.8,
-        "inventory_accuracy": 96.2,
-        "shipment_risk_count": 23,
+        "inbound_backlog": 14,
+        "outbound_backlog": 30,
+        "open_tasks": 132,
+        "failed_tasks": 12,
+        "dock_to_stock_avg_minutes": 109.0,
+        "picking_completion_rate": 84.2,
+        "packing_completion_rate": 88.6,
+        "labor_productivity": 79.4,
+        "inventory_accuracy": 97.4,
+        "shipment_risk_count": 10,
     }
 
     for offset in range(23, -1, -1):
@@ -641,4 +641,3 @@ def _create_ai_insights(db: Session, warehouse_id: int) -> None:
 
     db.add_all(insights)
     db.flush()
-
